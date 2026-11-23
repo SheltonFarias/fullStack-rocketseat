@@ -1,6 +1,11 @@
+import { use } from "react";
 import { BrowserRouter } from "react-router";
 
+import { AuthContext } from "../contexts/AuthContext";
+
 import { Loading } from "../components/Loading";
+
+import { useAuth } from "../hooks/useAuth";
 
 import { AuthRoutes } from "./AuthRoutes";
 import { ManagerRoutes } from "./ManagerRoutes";
@@ -16,6 +21,9 @@ const session = {
 };
 
 export function Routes() {
+  const context = useAuth()
+  console.log(context)
+
   function Route() {
     switch (session?.user.role) {
       case "employee":
